@@ -1,0 +1,175 @@
+@import "tailwindcss";
+
+@layer base {
+  :root {
+    --font-display: 'Archivo', system-ui, sans-serif;
+    --font-sans: 'Plus Jakarta Sans', system-ui, sans-serif;
+    --font-mono: 'JetBrains Mono', ui-monospace, monospace;
+    --vfx-speed: 1;
+  }
+
+  body {
+    font-family: var(--font-sans);
+    background-color: #0B0D12;
+    color: #E6E9F0;
+    letter-spacing: 0.005em;
+  }
+
+  h1, h2, h3, .font-display {
+    font-family: var(--font-display);
+    text-wrap: balance;
+  }
+
+  code, pre, .font-mono {
+    font-family: var(--font-mono);
+    font-variant-numeric: tabular-nums;
+  }
+}
+
+/* ============================================================================
+   DISCORD PROFILE CUSTOMIZATION — CSS3 + SVG MOTION ENGINE
+   Compositor-only properties (transform, opacity, filter)
+   ============================================================================ */
+
+@keyframes vfx-orbit-cw {
+  0% { transform: rotate(0deg); }
+  100% { transform: rotate(360deg); }
+}
+
+@keyframes vfx-orbit-ccw {
+  0% { transform: rotate(360deg); }
+  100% { transform: rotate(0deg); }
+}
+
+@keyframes vfx-plasma-pulse {
+  0%, 100% { opacity: 0.72; transform: scale(0.985); }
+  50% { opacity: 1; transform: scale(1.03); }
+}
+
+@keyframes vfx-arc-crackle {
+  0%, 74%, 100% { opacity: 0.35; transform: scale(0.96); }
+  80% { opacity: 1; transform: scale(1.05); }
+  86% { opacity: 0.55; transform: scale(0.99); }
+  92% { opacity: 0.96; transform: scale(1.03); }
+}
+
+@keyframes vfx-ember-rise {
+  0% { transform: translateY(10px) translateX(0px) scale(0.85); opacity: 0.15; }
+  45% { opacity: 1; }
+  100% { transform: translateY(-16px) translateX(4px) scale(1.05); opacity: 0.08; }
+}
+
+@keyframes vfx-snow-fall {
+  0% { transform: translateY(-10px) translateX(0px); opacity: 0.25; }
+  50% { transform: translateY(8px) translateX(5px); opacity: 0.95; }
+  100% { transform: translateY(24px) translateX(-3px); opacity: 0.2; }
+}
+
+@keyframes vfx-glitch-shift {
+  0%, 84%, 100% { transform: translate(0, 0); opacity: 0.85; }
+  87% { transform: translate(-2.5px, 1px); opacity: 1; }
+  90% { transform: translate(2.5px, -1px); opacity: 0.9; }
+  93% { transform: translate(0, 0); opacity: 1; }
+}
+
+@keyframes vfx-hud-scan {
+  0%, 100% { transform: translateY(-4px); opacity: 0.45; }
+  50% { transform: translateY(4px); opacity: 0.95; }
+}
+
+@keyframes vfx-twinkle {
+  0%, 100% { opacity: 0.35; transform: scale(0.82); }
+  50% { opacity: 1; transform: scale(1.16); }
+}
+
+.vfx-anim-orbit {
+  animation: vfx-orbit-cw calc(14s / var(--vfx-speed, 1)) linear infinite;
+  transform-origin: 100px 100px;
+}
+
+.vfx-anim-orbit-fast {
+  animation: vfx-orbit-cw calc(6.5s / var(--vfx-speed, 1)) linear infinite;
+  transform-origin: 100px 100px;
+}
+
+.vfx-anim-orbit-ccw {
+  animation: vfx-orbit-ccw calc(11s / var(--vfx-speed, 1)) linear infinite;
+  transform-origin: 100px 100px;
+}
+
+.vfx-anim-plasma {
+  animation: vfx-plasma-pulse calc(2.5s / var(--vfx-speed, 1)) ease-in-out infinite;
+  transform-box: fill-box;
+  transform-origin: center;
+}
+
+.vfx-anim-arc {
+  animation: vfx-arc-crackle calc(2.1s / var(--vfx-speed, 1)) ease-in-out infinite;
+  transform-box: fill-box;
+  transform-origin: center;
+}
+
+.vfx-anim-ember {
+  animation: vfx-ember-rise calc(3.2s / var(--vfx-speed, 1)) ease-in-out infinite;
+  transform-box: fill-box;
+  transform-origin: center;
+}
+
+.vfx-anim-ember-delay {
+  animation: vfx-ember-rise calc(3.7s / var(--vfx-speed, 1)) ease-in-out 1.1s infinite;
+  transform-box: fill-box;
+  transform-origin: center;
+}
+
+.vfx-anim-snow {
+  animation: vfx-snow-fall calc(3.8s / var(--vfx-speed, 1)) ease-in-out infinite;
+  transform-box: fill-box;
+  transform-origin: center;
+}
+
+.vfx-anim-snow-delay {
+  animation: vfx-snow-fall calc(4.4s / var(--vfx-speed, 1)) ease-in-out 1.4s infinite;
+  transform-box: fill-box;
+  transform-origin: center;
+}
+
+.vfx-anim-glitch {
+  animation: vfx-glitch-shift calc(2.6s / var(--vfx-speed, 1)) steps(2) infinite;
+  transform-box: fill-box;
+  transform-origin: center;
+}
+
+.vfx-anim-hud {
+  animation: vfx-hud-scan calc(2.8s / var(--vfx-speed, 1)) ease-in-out infinite;
+  transform-box: fill-box;
+  transform-origin: center;
+}
+
+.vfx-anim-rune {
+  animation: vfx-twinkle calc(2.2s / var(--vfx-speed, 1)) ease-in-out infinite;
+  transform-box: fill-box;
+  transform-origin: center;
+}
+
+.vfx-paused,
+.vfx-paused * {
+  animation-play-state: paused !important;
+}
+
+/* Dark-slate transparency checkerboard for Sprite Slicer */
+.bg-checkerboard-dark {
+  background-color: #131720;
+  background-image:
+    linear-gradient(45deg, #1E2433 25%, transparent 25%),
+    linear-gradient(-45deg, #1E2433 25%, transparent 25%),
+    linear-gradient(45deg, transparent 75%, #1E2433 75%),
+    linear-gradient(-45deg, transparent 75%, #1E2433 75%);
+  background-size: 16px 16px;
+  background-position: 0 0, 0 8px, 8px -8px, -8px 0px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  [class*="vfx-anim-"] {
+    animation: none !important;
+  }
+}

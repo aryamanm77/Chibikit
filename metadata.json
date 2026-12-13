@@ -1,0 +1,8 @@
+{
+  "name": "ChibiKit Studio",
+  "description": "All-in-one chibi profile customization studio, multi-universe AI prompt catalog, CSS3/SVG animation engine, and sprite-sheet white-cutout lab.",
+  "requestFramePermissions": [],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}
